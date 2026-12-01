@@ -7,15 +7,21 @@
     <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32.png?v=20261120.2" />
     <link rel="icon" type="image/png" sizes="192x192" href="./images/favicon-192.png?v=20261120.2" />
     <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=20261120.2" />
-    <link rel="stylesheet" href="./styles.css?v=20261201.10" />
+    <link rel="stylesheet" href="./styles.css?v=20261201.11" />
   </head>
   <body>
     <main class="site">
-      <nav class="section-switcher" aria-label="Explore the site" role="tablist">
+      <nav class="navigation-window" aria-label="Site navigation">
+        <div class="title-bar navigation-title-bar">
+          <span class="navigation-label"><span>EXPLORER.EXE</span><span class="navigation-subtitle">SITE NAVIGATION</span></span>
+          <span aria-hidden="true">_ □ ×</span>
+        </div>
+        <div class="section-switcher" aria-label="Explore the site" role="tablist">
         <button class="section-tab is-active" id="travel-tab" type="button" role="tab" aria-selected="true" aria-controls="travel-panel"><span class="section-tab-lead">Places I’ve</span> Been</button>
         <button class="section-tab" id="projects-tab" type="button" role="tab" aria-selected="false" aria-controls="projects-panel" tabindex="-1"><span class="section-tab-lead">Things I’ve</span> Built</button>
         <button class="section-tab" id="books-tab" type="button" role="tab" aria-selected="false" aria-controls="books-panel" tabindex="-1"><span class="section-tab-lead">Books I’ve</span> Read</button>
         <button class="section-tab" id="quiz-tab" type="button" role="tab" aria-selected="false" aria-controls="quiz-panel" tabindex="-1"><span class="section-tab-lead">Questions I’ve</span> Cooked Up</button>
+        </div>
       </nav>
 
       <section class="window section-panel" id="travel-panel" role="tabpanel" aria-labelledby="travel-tab">
