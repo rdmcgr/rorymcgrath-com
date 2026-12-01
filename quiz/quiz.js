@@ -108,11 +108,15 @@ export function setupQuiz(panel) {
     else if (result.stage === 'quiz') renderQuestions(result.questions);
     else {
       if (result.stage === 'passed') {
-        status.textContent = 'Checking quiz clearance…';
+        status.textContent = 'Checking quiz answers';
         const loading = element('div', '', { class: 'quiz-loading', 'aria-hidden': 'true' });
-        loading.append(element('span', '> CHECKING QUIZ CLEARANCE', { class: 'quiz-loading-label' }), element('span', '', { class: 'quiz-loading-track' }));
+        const label = element('span', 'Checking quiz answers', { class: 'quiz-loading-label' });
+        loading.append(label, element('span', '', { class: 'quiz-loading-track' }));
         root.replaceChildren(loading);
-        await new Promise(resolve => setTimeout(resolve, 1800));
+        await new Promise(resolve => setTimeout(resolve, 5000));
+        label.textContent = 'Confirming user clearance';
+        status.textContent = 'Confirming user clearance';
+        await new Promise(resolve => setTimeout(resolve, 5000));
         status.textContent = '';
       }
       root.replaceChildren(element('p', result.stage === 'passed' ? 'Wow! You really know me. Biography unlocked. Welcome in!' : 'Your attempt has been recorded. Biography access remains locked.'));
