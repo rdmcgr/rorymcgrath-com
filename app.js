@@ -1,3 +1,4 @@
+import { setupQuiz } from "./quiz/quiz.js?v=20261201.1";
 import { setupBookshelf } from "./bookshelf/bookshelf.js?v=20261119.2";
 
 document.getElementById("copyright-year").textContent = new Date().getFullYear();
@@ -56,9 +57,12 @@ const sectionPanels = [...document.querySelectorAll(".section-panel")];
 const travelTab = document.getElementById("travel-tab");
 const booksTab = document.getElementById("books-tab");
 const bookshelf = setupBookshelf(document.getElementById("books-panel"));
+const quizTab = document.getElementById("quiz-tab");
+const quiz = setupQuiz(document.getElementById("quiz-panel"));
 const sectionLinks = new Map([
   ["#sidequests", document.getElementById("projects-tab")],
   ["#books", booksTab],
+  ["#quiz", quizTab],
 ]);
 
 function showSection(selectedTab, updateLocation = false) {
@@ -85,18 +89,19 @@ function showSection(selectedTab, updateLocation = false) {
   }
 
   if (selectedTab === booksTab) bookshelf.load();
+  if (selectedTab === quizTab) quiz.load();
 }
 
-sectionTabs.forEach((tab, index) => {
+sectionTabs.filter(tab => !tab.hidden).forEach((tab, index, visibleTabs) => {
   tab.addEventListener("click", () => showSection(tab, true));
   tab.addEventListener("keydown", (event) => {
     if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
     event.preventDefault();
     const nextIndex = event.key === 'Home' ? 0
-      : event.key === 'End' ? sectionTabs.length - 1
-      : (index + (event.key === 'ArrowRight' ? 1 : -1) + sectionTabs.length) % sectionTabs.length;
-    sectionTabs[nextIndex].focus();
-    showSection(sectionTabs[nextIndex], true);
+      : event.key === 'End' ? visibleTabs.length - 1
+      : (index + (event.key === 'ArrowRight' ? 1 : -1) + visibleTabs.length) % visibleTabs.length;
+    visibleTabs[nextIndex].focus();
+    showSection(visibleTabs[nextIndex], true);
   });
 });
 

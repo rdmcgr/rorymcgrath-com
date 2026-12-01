@@ -92,3 +92,51 @@ point `CONTACT_FORM_CONFIG` to a config returning `['mode' => 'preview']`.
 1. Create a separate GitHub repository for this folder.
 2. Add the `BLUEHOST_SSH_KEY` secret in GitHub.
 3. Verify the root site should deploy to `public_html/`.
+
+## Know Me? quiz and protected biography
+
+The quiz (`/#quiz`) is temporarily hidden from the homepage navigation during
+live email testing. Remove `hidden` from `#quiz-tab` to launch the tab. It uses `quiz/api.php` for email verification
+and a single server-graded submission per normalized email address. Passing
+requires every multiple-choice answer and every matching pair to be correct.
+Visitors receive only an access result, with no score or answer feedback.
+Incomplete submissions do not consume an attempt. A verified session lasts up
+to 24 hours; successful visitors can verify their email again to regain access.
+
+`quiz/biography.php` checks the stored passing result on every request before
+rendering any biography text. It redirects unauthorized visitors to `/#quiz`
+and sends no-store/noindex headers. Keep biography content in this PHP page;
+do not copy it into public HTML, JavaScript, or static assets.
+
+Edit dummy questions and server-only answer keys in `quiz/questions.php`, and
+replace the placeholder sections in `quiz/biography.php` when ready. Existing
+attempts remain consumed when questions change. During dummy-content testing,
+use test email addresses; before launch, back up and clear private `state.json`
+if you want all testers to have a fresh attempt at the real questions. Records
+contain email hashes, not raw email addresses. The quiz is one attempt per email,
+not one attempt per person.
+
+Deployment creates `~/quiz-private/config.php` outside `public_html` if it does
+not exist, with PHP mail delivery using `contact@rorymcgrath.com`. Existing
+configuration and attempt records are preserved. Confirm receipt of a real code
+after deployment, as PHP mail acceptance does not guarantee inbox delivery.
+Codes expire after 10 minutes, allow five guesses, and can be requested once a
+minute, five times per email/day, 20 times per IP/day, and 100 times site-wide/day.
+Persistent attempt/code/rate records use a locked, atomically replaced private
+JSON file, appropriate for this small personal site. Keep that directory private
+and include it in server backups. Failed attempts remain locked on re-verification.
+
+To preview with PHP installed, create a config **outside the served checkout**:
+
+```php
+<?php return ['mode' => 'preview'];
+```
+
+Run `QUIZ_CONFIG=/absolute/private/path/config.php php -S 127.0.0.1:8766`
+from the checkout and open `http://127.0.0.1:8766/#quiz`. Preview codes are written
+to `codes.jsonl` next to that private config, never returned to the browser.
+The dummy answers are **Go for a hike**, **Coffee**, and **Travel → A map,
+Reading → A good book, Football → A favorite team**.
+
+Run `python3 .github/scripts/test-quiz.py` for isolated server integration tests
+(requires PHP). Deployment runs these tests before any remote changes.

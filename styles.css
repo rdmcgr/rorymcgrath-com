@@ -808,3 +808,36 @@ button.books-control:not(:disabled):hover { background-color: var(--yellow); }
   .books-list[data-view="catalog"] .book-category { display: none; }
   .book-dialog-content { grid-template-columns: 82px minmax(0, 1fr); }
 }
+
+/* Verified-email quiz and protected biography. */
+.quiz-content { line-height: 1.6; }
+.quiz-content > .kicker { display: table; margin-inline: auto; text-align: center; }
+.quiz-placeholder { padding: 12px 16px; border: 2px dashed var(--ink); background: var(--yellow); }
+.quiz-steps { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 24px 0; padding-block: 12px; border-block: 2px solid var(--ink); font-weight: bold; }
+.quiz-content form { display: grid; gap: 20px; }
+.quiz-content label { display: block; font-weight: bold; }
+.quiz-input { display: block; width: 100%; min-height: 48px; margin-top: 8px; padding: 10px; border: 2px solid var(--ink); border-radius: 0; background: #fff; color: var(--ink); font: inherit; }
+.quiz-button { display: inline-block; width: fit-content; min-height: 46px; padding: 12px 18px; border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); color: var(--ink); background: var(--yellow); font: bold 1rem/1.4 "Courier New", monospace; text-decoration: none; cursor: pointer; }
+.quiz-button:hover { background: var(--pink); }
+.quiz-button:disabled { opacity: .6; cursor: wait; }
+.quiz-content :is(button, input, select, a):focus-visible, .bio-nav a:focus-visible { outline: 3px solid var(--purple); outline-offset: 4px; }
+.quiz-content fieldset { min-width: 0; margin: 0; padding: 18px; border: 2px solid var(--ink); background: rgba(255,255,255,.4); }
+.quiz-content legend { padding: 0 8px; font-weight: bold; }
+.quiz-content fieldset > label + label { margin-top: 12px; }
+.quiz-content .quiz-option { display: flex; align-items: baseline; gap: 12px; padding: 8px 0; font-weight: normal; cursor: pointer; }
+.quiz-option input { flex-shrink: 0; width: 18px; height: 18px; accent-color: var(--purple); }
+.quiz-confirm { border-top: 2px solid var(--ink); }
+.quiz-text-button { display: block; width: fit-content; margin-top: 12px; padding: 8px 0; border: 0; background: transparent; color: var(--ink); font: inherit; text-decoration: underline; cursor: pointer; }
+#quiz-status { overflow-wrap: anywhere; }
+.bio-nav { width: min(760px, 100%); margin-bottom: 24px; }
+.bio-content h1 { max-width: none; text-align: center; font-size: clamp(2.8rem, 9vw, 5rem); }
+.bio-content section h2 { margin: 32px 0 12px; font: bold 1.4rem/1.3 "Courier New", monospace; text-align: left; text-transform: none; letter-spacing: normal; text-shadow: none; }
+.bio-intro { font-size: 1.15rem; font-weight: bold; }
+@media (max-width: 540px) {
+  .section-switcher { flex-wrap: wrap; }
+  .section-tab { flex-basis: 50%; }
+  .quiz-steps { font-size: .9rem; }
+}
+
+/* Keep the quiz accessible by direct link during live email testing. */
+.section-tab[hidden] { display: none; }

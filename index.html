@@ -7,7 +7,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32.png?v=20261120.2" />
     <link rel="icon" type="image/png" sizes="192x192" href="./images/favicon-192.png?v=20261120.2" />
     <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=20261120.2" />
-    <link rel="stylesheet" href="./styles.css?v=20261121.2" />
+    <link rel="stylesheet" href="./styles.css?v=20261201.2" />
   </head>
   <body>
     <main class="site">
@@ -15,6 +15,7 @@
         <button class="section-tab is-active" id="travel-tab" type="button" role="tab" aria-selected="true" aria-controls="travel-panel">Places I’ve Been</button>
         <button class="section-tab" id="projects-tab" type="button" role="tab" aria-selected="false" aria-controls="projects-panel" tabindex="-1">Things I’ve Built</button>
         <button class="section-tab" id="books-tab" type="button" role="tab" aria-selected="false" aria-controls="books-panel" tabindex="-1">Books I've Read</button>
+        <button class="section-tab" id="quiz-tab" hidden type="button" role="tab" aria-selected="false" aria-controls="quiz-panel" tabindex="-1">Know Me?</button>
       </nav>
 
       <section class="window section-panel" id="travel-panel" role="tabpanel" aria-labelledby="travel-tab">
@@ -156,6 +157,20 @@
         </div>
       </section>
 
+      <section class="window section-panel" id="quiz-panel" role="tabpanel" aria-labelledby="quiz-tab" hidden>
+        <div class="title-bar"><span>KNOW-ME.EXE</span><span aria-hidden="true">_ □ ×</span></div>
+        <div class="books-content quiz-content">
+          <p class="kicker">A LITTLE FRIENDLY TRIVIA</p>
+          <h2>How well do<br>you know me?<span class="cursor" aria-hidden="true">_</span></h2>
+          <p class="quiz-placeholder">Work in progress: these are dummy questions while I write the real ones.</p>
+          <p>Verify your email, take the quiz, and unlock a longer biography. You’ll need 100% correct. Each email gets one submission.</p>
+          <div class="quiz-steps" aria-label="Quiz steps"><span>01 / Verify</span><span>02 / Take the quiz</span><span>03 / Unlock</span></div>
+          <div id="quiz-flow"></div>
+          <p id="quiz-status" role="status" aria-live="polite"></p>
+          <noscript><p>Please enable JavaScript to verify your email and take the quiz.</p></noscript>
+        </div>
+      </section>
+
       <section class="contact-callout" aria-label="Contact">
         <div>
           <p class="contact-label">CONTACT</p>
@@ -185,6 +200,6 @@
 
       <footer class="copyright">&copy; <span id="copyright-year"></span> Rory McGrath.</footer>
     </main>
-    <script type="module" src="./app.js?v=20261121.1"></script>
+    <script type="module" src="./app.js?v=20261201.2"></script>
   </body>
 </html>

@@ -19,6 +19,12 @@ jobs:
       - name: Validate contact endpoint
         run: php -l contact/send.php
 
+      - name: Validate quiz and access protection
+        run: |
+          for file in quiz/*.php; do php -l "$file"; done
+          node --check quiz/quiz.js
+          python3 .github/scripts/test-quiz.py
+
       - name: Configure SSH
         env:
           BLUEHOST_SSH_KEY: ${{ secrets.BLUEHOST_SSH_KEY }}
@@ -74,6 +80,24 @@ jobs:
             contact_config_body=$(printf "%s\\n" "$config_body" | sed "s/bookshelf@rorymcgrath\\.com/contact@rorymcgrath.com/")
             write_config "$contact_config_body" "$HOME/contact-private/contact-config.php"
           '
+
+      - name: Configure private quiz storage
+        run: |
+          ssh -i ~/.ssh/id_rsa -p "$REMOTE_PORT" "$REMOTE_USER@$REMOTE_HOST" 'bash -s' <<'REMOTE'
+          set -eu
+          umask 077
+          mkdir -p "$HOME/quiz-private"
+          chmod 700 "$HOME/quiz-private"
+          if [ ! -f "$HOME/quiz-private/config.php" ]; then
+            config_tmp=$(mktemp "$HOME/quiz-private/config.XXXXXX")
+            cat > "$config_tmp" <<'PHP'
+          <?php
+          return ['mode' => 'email', 'sender' => 'contact@rorymcgrath.com'];
+          PHP
+            php -l "$config_tmp" > /dev/null
+            mv "$config_tmp" "$HOME/quiz-private/config.php"
+          fi
+          REMOTE
 
       - name: Sync root site to Bluehost
         run: |

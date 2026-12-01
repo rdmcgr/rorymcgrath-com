@@ -1,0 +1,143 @@
+"""Integration checks using PHP's local server and private preview mail."""
+import http.cookiejar
+import json
+import os
+from pathlib import Path
+import shutil
+import socket
+import subprocess
+import tempfile
+import time
+import urllib.error
+import urllib.request
+
+ROOT = Path(__file__).resolve().parents[2]
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *args, **kwargs):
+        return None
+
+class Browser:
+    def __init__(self, base):
+        self.base = base
+        self.client = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()), NoRedirect())
+        self.csrf = None
+
+    def call(self, path='/quiz/api.php', payload=None):
+        request = urllib.request.Request(self.base + path, data=None if payload is None else json.dumps(payload).encode(), headers={} if payload is None else {'Content-Type': 'application/json'})
+        try:
+            response = self.client.open(request)
+        except urllib.error.HTTPError as error:
+            response = error
+        body = response.read().decode()
+        return response.code, body, response.headers
+
+    def state(self):
+        code, body, _ = self.call()
+        assert code == 200, body
+        data = json.loads(body)
+        self.csrf = data['csrf']
+        return data
+
+    def post(self, action, **fields):
+        return self.call(payload={'action': action, 'csrf': self.csrf, **fields})
+
+    def verify(self, email, private):
+        self.state()
+        assert self.post('send', email=email)[0] == 200
+        delivery = json.loads((private / 'codes.jsonl').read_text().splitlines()[-1])
+        assert delivery['email'] == email.lower().strip()
+        assert self.post('verify', code=delivery['code'])[0] == 200
+
+
+def main():
+    php = shutil.which('php')
+    if not php:
+        raise SystemExit('PHP is required to run quiz integration checks.')
+    with tempfile.TemporaryDirectory(prefix='rory-quiz-') as temp:
+        private = Path(temp)
+        config = private / 'config.php'
+        config.write_text("<?php return ['mode' => 'preview'];\n")
+        with socket.socket() as sock:
+            sock.bind(('127.0.0.1', 0))
+            port = sock.getsockname()[1]
+        base = f'http://127.0.0.1:{port}'
+        log = open(private / 'server.log', 'w+')
+        process = subprocess.Popen([php, '-S', f'127.0.0.1:{port}', '-t', str(ROOT)], env={**os.environ, 'QUIZ_CONFIG': str(config)}, stdout=log, stderr=log)
+        try:
+            for _ in range(100):
+                try:
+                    with socket.create_connection(('127.0.0.1', port), timeout=.1):
+                        break
+                except OSError:
+                    time.sleep(.05)
+            anonymous = Browser(base)
+            assert anonymous.state()['stage'] == 'email'
+            assert anonymous.call('/quiz/biography.php')[0] == 303
+            assert 'early chapters' not in anonymous.call('/quiz/biography.php')[1]
+            assert anonymous.post('submit', answers={})[0] == 401
+            assert anonymous.call(payload={'action': 'send', 'email': 'a@example.test', 'csrf': 'wrong'})[0] == 403
+            assert anonymous.post('send', email='invalid')[0] == 422
+            assert anonymous.post('send', email='rory-pass@example.test')[0] == 200
+            assert anonymous.post('send', email='rory-pass@example.test')[0] == 429
+            code = json.loads((private / 'codes.jsonl').read_text().splitlines()[-1])['code']
+            assert anonymous.post('verify', code='000000')[0] == 422
+            assert anonymous.post('verify', code=code)[0] == 200
+            assert anonymous.post('verify', code=code)[0] == 422
+            data = anonymous.state()
+            assert data['stage'] == 'quiz'
+            assert all('answer' not in q for q in data['questions'])
+            assert anonymous.call('/quiz/biography.php')[0] == 303
+            assert anonymous.post('submit', answers={})[0] == 422
+            assert anonymous.state()['stage'] == 'quiz'
+            correct = {'activity': 'hike', 'drink': 'coffee', 'match': {'travel': 'map', 'reading': 'book', 'football': 'team'}}
+            assert anonymous.post('submit', answers=correct)[0] == 200
+            assert anonymous.state()['stage'] == 'passed'
+            status, body, headers = anonymous.call('/quiz/biography.php')
+            assert status == 200 and 'The early chapters' in body
+            assert 'no-store' in headers['Cache-Control']
+            assert anonymous.post('submit', answers=correct)[0] == 409
+            # A distinct verified email with one incorrect match cannot unlock the bio.
+            failed = Browser(base)
+            failed.verify('rory-fail@example.test', private)
+            wrong = {**correct, 'match': {**correct['match'], 'travel': 'book'}}
+            assert failed.post('submit', answers=wrong)[0] == 200
+            assert failed.state()['stage'] == 'used'
+            assert failed.call('/quiz/biography.php')[0] == 303
+            assert failed.post('submit', answers=correct)[0] == 409
+            # Persisted results survive a fresh browser and case-normalized re-verification.
+            state = json.loads((private / 'state.json').read_text())
+            state['mail'] = []  # Advance past the resend cooldown for this test only.
+            (private / 'state.json').write_text(json.dumps(state))
+            returning = Browser(base)
+            returning.verify('RORY-PASS@example.test', private)
+            assert returning.state()['stage'] == 'passed'
+            assert returning.call('/quiz/biography.php')[0] == 200
+            # Five invalid guesses exhaust the code, including in a fresh session.
+            locked = Browser(base)
+            locked.state()
+            assert locked.post('send', email='rory-lock@example.test')[0] == 200
+            code = json.loads((private / 'codes.jsonl').read_text().splitlines()[-1])['code']
+            for _ in range(5):
+                assert locked.post('verify', code='000000')[0] == 422
+            assert locked.post('verify', code=code)[0] == 422
+            # Expired code cannot verify.
+            expired = Browser(base)
+            expired.state()
+            assert expired.post('send', email='rory-expired@example.test')[0] == 200
+            code = json.loads((private / 'codes.jsonl').read_text().splitlines()[-1])['code']
+            state = json.loads((private / 'state.json').read_text())
+            for user in state['users'].values():
+                if 'expires' in user:
+                    user['expires'] = 0
+            (private / 'state.json').write_text(json.dumps(state))
+            assert expired.post('verify', code=code)[0] == 422
+            assert Browser(base).call('/quiz/biography.php')[0] == 303
+            print('Quiz checks passed: verification, expiry, retry limits, server grading, single attempts, returning access, and biography protection.')
+        finally:
+            process.terminate()
+            process.wait(timeout=5)
+            log.close()
+
+if __name__ == '__main__':
+    main()
