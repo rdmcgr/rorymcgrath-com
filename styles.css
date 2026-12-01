@@ -855,3 +855,5 @@ button.books-control:not(:disabled):hover { background-color: var(--yellow); }
 .quiz-loading-track::before { content: ""; display: block; width: 100%; height: 100%; background: repeating-linear-gradient(90deg, var(--teal) 0 10px, transparent 10px 14px); transform-origin: left; animation: quiz-load 10s steps(40, end) both; }
 @keyframes quiz-load { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @media (prefers-reduced-motion: reduce) { .quiz-loading-track::before { animation: none; } }
+
+#quiz-panel .quiz-placeholder { text-align: center; }
