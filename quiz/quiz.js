@@ -107,7 +107,15 @@ export function setupQuiz(panel) {
     if (result.stage === 'email') emailForm();
     else if (result.stage === 'quiz') renderQuestions(result.questions);
     else {
-      root.replaceChildren(element('p', result.stage === 'passed' ? 'Biography unlocked. Welcome in!' : 'Your attempt has been recorded. Biography access remains locked.'));
+      if (result.stage === 'passed') {
+        status.textContent = 'Checking quiz clearance…';
+        const loading = element('div', '', { class: 'quiz-loading', 'aria-hidden': 'true' });
+        loading.append(element('span', '> CHECKING QUIZ CLEARANCE', { class: 'quiz-loading-label' }), element('span', '', { class: 'quiz-loading-track' }));
+        root.replaceChildren(loading);
+        await new Promise(resolve => setTimeout(resolve, 1800));
+        status.textContent = '';
+      }
+      root.replaceChildren(element('p', result.stage === 'passed' ? 'Wow! You really know me. Biography unlocked. Welcome in!' : 'Your attempt has been recorded. Biography access remains locked.'));
       if (result.stage === 'passed') root.append(element('a', 'Read the biography', { href: './quiz/biography.php', class: 'quiz-button' }));
       const change = element('button', 'Use another email', { type: 'button', class: 'quiz-text-button' });
       change.addEventListener('click', emailForm);

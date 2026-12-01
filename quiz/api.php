@@ -43,7 +43,7 @@ if ($action === 'send') {
     } else {
         $sender = $config['sender'] ?? '';
         if (!is_string($sender) || preg_match('/[\r\n]/', $sender) || !filter_var($sender, FILTER_VALIDATE_EMAIL)) unavailable();
-        if (!mail($email, 'Your RoryMcGrath.com quiz code', "Your code is: {$code}\n\nIt expires in 10 minutes. If you did not request this, ignore this email.", ['From' => $sender, 'Content-Type' => 'text/plain; charset=UTF-8'])) unavailable();
+        if (!mail($email, 'Your RoryMcGrath.com quiz code', "Your code is: {$code}\n\nIt expires in 10 minutes. If you did not request this, ignore this email.", ['From' => '"' . $sender . '" <' . $sender . '>', 'Content-Type' => 'text/plain; charset=UTF-8'])) unavailable();
     }
     reply(200, ['ok' => true]);
 }

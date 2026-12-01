@@ -16,7 +16,7 @@ session_write_close();
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Biography | Rory McGrath</title>
   <link rel="icon" type="image/png" href="../images/favicon-32.png?v=20261120.2">
-  <link rel="stylesheet" href="../styles.css?v=20261201.1">
+  <link rel="stylesheet" href="../styles.css?v=20261201.4">
 </head>
 <body>
   <main class="site">
