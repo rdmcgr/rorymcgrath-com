@@ -61,8 +61,8 @@ export function setupQuiz(panel) {
     node.append(back);
     node.querySelector('input').focus();
   }
-  function renderQuestions(questions) {
-    const node = form('Submit my one attempt', async (formNode) => {
+  function renderQuestions(questions, canRetry = false) {
+    const node = form(canRetry ? 'Submit answers' : 'Submit my one attempt', async (formNode) => {
       const data = new FormData(formNode);
       const answers = {};
       for (const question of questions) {
@@ -72,7 +72,7 @@ export function setupQuiz(panel) {
       await request({ action: 'submit', answers });
       await load();
     });
-    node.insertBefore(element('p', 'All answers must be correct to unlock the biography. Submitting is final. No scores or answer feedback will be shown.'), node.firstChild);
+    node.insertBefore(element('p', canRetry ? 'All answers must be correct to unlock the biography. You can retake the quiz with this verified email. No scores or answer feedback will be shown.' : 'All answers must be correct to unlock the biography. Submitting is final. No scores or answer feedback will be shown.'), node.firstChild);
     for (const question of questions) {
       const group = element('fieldset');
       group.append(element('legend', question.prompt));
@@ -95,7 +95,7 @@ export function setupQuiz(panel) {
       node.insertBefore(group, node.lastChild);
     }
     const confirm = element('label', '', { class: 'quiz-option quiz-confirm' });
-    confirm.append(element('input', '', { type: 'checkbox', required: '' }), document.createTextNode('I’m ready to use my one attempt.'));
+    confirm.append(element('input', '', { type: 'checkbox', required: '' }), document.createTextNode(canRetry ? 'I’m ready to submit my answers.' : 'I’m ready to use my one attempt.'));
     node.insertBefore(confirm, node.lastChild);
   }
   async function load() {
@@ -105,7 +105,7 @@ export function setupQuiz(panel) {
     loaded = true;
     status.textContent = '';
     if (result.stage === 'email') emailForm();
-    else if (result.stage === 'quiz') renderQuestions(result.questions);
+    else if (result.stage === 'quiz') renderQuestions(result.questions, result.can_retry);
     else {
       if (result.stage === 'passed') {
         status.textContent = 'Checking quiz answers';
@@ -119,8 +119,20 @@ export function setupQuiz(panel) {
         await new Promise(resolve => setTimeout(resolve, 5000));
         status.textContent = '';
       }
-      root.replaceChildren(element('p', result.stage === 'passed' ? 'Wow! You really know me. Biography unlocked. Welcome in!' : 'Your attempt has been recorded. Biography access remains locked.'));
+      root.replaceChildren(element('p', result.stage === 'passed' ? 'Wow! You really know me. Biography unlocked...' : 'Your attempt has been recorded. Biography access remains locked.'));
       if (result.stage === 'passed') root.append(element('a', 'Read the biography', { href: './quiz/biography.php', class: 'quiz-button' }));
+      if (result.can_retry) {
+        const retake = element('button', 'Retake the quiz', { type: 'button', class: 'quiz-text-button' });
+        retake.addEventListener('click', async () => {
+          retake.disabled = true;
+          try {
+            await request({ action: 'retake' });
+            await load();
+          } catch (error) { status.textContent = error.message; }
+          finally { retake.disabled = false; }
+        });
+        root.append(retake);
+      }
       const change = element('button', 'Use another email', { type: 'button', class: 'quiz-text-button' });
       change.addEventListener('click', emailForm);
       root.append(change);

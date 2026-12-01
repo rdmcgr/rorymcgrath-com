@@ -133,6 +133,30 @@ def main():
             (private / 'state.json').write_text(json.dumps(state))
             assert expired.post('verify', code=code)[0] == 422
             assert Browser(base).call('/quiz/biography.php')[0] == 303
+            # Retry privileges require the exact verified owner email and stay server-side.
+            assert anonymous.state()['can_retry'] is False
+            assert anonymous.post('retake')[0] == 403
+            assert anonymous.post('submit', answers=correct, can_retry=True)[0] == 409
+            unverified = Browser(base)
+            unverified.state()
+            assert unverified.post('retake', email='rorymcgrath@gmail.com')[0] == 403
+            owner = Browser(base)
+            owner.verify('RORYMCGRATH@gmail.com', private)
+            assert owner.state()['can_retry'] is True
+            assert owner.post('submit', answers=wrong)[0] == 200
+            assert owner.state()['stage'] == 'used'
+            assert owner.call('/quiz/biography.php')[0] == 303
+            assert owner.post('retake')[0] == 200
+            assert owner.state()['stage'] == 'quiz'
+            assert owner.post('submit', answers=correct)[0] == 200
+            assert owner.call('/quiz/biography.php')[0] == 200
+            assert owner.post('retake')[0] == 200
+            assert owner.call('/quiz/biography.php')[0] == 303
+            assert owner.post('submit', answers=wrong)[0] == 200
+            assert owner.post('submit', answers=correct)[0] == 200
+            assert owner.call('/quiz/biography.php')[0] == 200
+            assert failed.post('retake')[0] == 403
+            assert failed.post('submit', answers=correct)[0] == 409
             print('Quiz checks passed: verification, expiry, retry limits, server grading, single attempts, returning access, and biography protection.')
         finally:
             process.terminate()

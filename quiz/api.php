@@ -5,6 +5,7 @@ if ($method === 'GET') {
     $_SESSION['csrf'] = $_SESSION['csrf'] ?? bin2hex(random_bytes(32));
     $user = currentUser();
     $body = ['csrf' => $_SESSION['csrf'], 'stage' => !$user ? 'email' : (isset($user['passed']) ? ($user['passed'] ? 'passed' : 'used') : 'quiz')];
+    $body['can_retry'] = canRetryQuiz();
     if ($body['stage'] === 'quiz') {
         $body['questions'] = array_map(static function ($question) { unset($question['answer']); return $question; }, require __DIR__ . '/questions.php');
     }
@@ -63,10 +64,17 @@ if ($action === 'verify') {
     unset($_SESSION['pending_key']);
     reply(200, ['ok' => true]);
 }
+if ($action === 'retake') {
+    if (!canRetryQuiz()) reply(403, ['message' => 'Another attempt is not available for this email.']);
+    $key = $_SESSION['email_key'];
+    unset($state['users'][$key]['passed'], $state['users'][$key]['submitted_at']);
+    saveState();
+    reply(200, ['ok' => true]);
+}
 if ($action === 'submit') {
     $user = currentUser();
     if (!$user) reply(401, ['message' => 'Verify your email to continue.']);
-    if (isset($user['passed'])) reply(409, ['message' => 'This email has already submitted its attempt.']);
+    if (isset($user['passed']) && !canRetryQuiz()) reply(409, ['message' => 'This email has already submitted its attempt.']);
     $answers = $input['answers'] ?? null;
     if (!is_array($answers)) reply(422, ['message' => 'Please answer every question.']);
     $passed = true;

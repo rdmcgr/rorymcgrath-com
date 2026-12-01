@@ -140,3 +140,9 @@ Reading → A good book, Football → A favorite team**.
 
 Run `python3 .github/scripts/test-quiz.py` for isolated server integration tests
 (requires PHP). Deployment runs these tests before any remote changes.
+
+The verified address `rorymcgrath@gmail.com` is allowed unlimited quiz attempts.
+Its result screen offers **Retake the quiz** after passing or failing. Retaking
+resets its latest result, so biography access again requires a perfect submission.
+All other emails remain limited to one submission. Email verification and code
+request limits still apply to this address.

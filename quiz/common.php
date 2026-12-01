@@ -48,3 +48,8 @@ function currentUser(): ?array {
     if (($_SESSION['verified_until'] ?? 0) < time()) return null;
     return $state['users'][$_SESSION['email_key'] ?? ''] ?? null;
 }
+
+function canRetryQuiz(): bool {
+    return currentUser() !== null
+        && hash_equals(hash('sha256', 'rorymcgrath@gmail.com'), $_SESSION['email_key'] ?? '');
+}
