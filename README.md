@@ -95,7 +95,7 @@ point `CONTACT_FORM_CONFIG` to a config returning `['mode' => 'preview']`.
 
 ## Know Me? quiz and protected biography
 
-The Stories I’ve Collected homepage tab (`/#quiz`) uses `quiz/api.php` for email verification
+The Questions I’ve Cooked Up homepage tab (`/#quiz`) uses `quiz/api.php` for email verification
 and a single server-graded submission per normalized email address. Passing
 requires every multiple-choice answer and every matching pair to be correct.
 Visitors receive only an access result, with no score or answer feedback.
