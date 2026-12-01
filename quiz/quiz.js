@@ -47,7 +47,7 @@ export function setupQuiz(panel) {
       codeForm();
     });
     field(node, 'Your email address', { name: 'email', type: 'email', autocomplete: 'email', maxlength: '254' });
-    node.insertBefore(element('p', 'We’ll send a six-digit code. Your email is used for verification and your one quiz attempt.'), node.firstChild);
+    node.insertBefore(element('p', 'I’ll send a six-digit code. Your email is used for verification and your one quiz attempt.'), node.firstChild);
   }
   function codeForm() {
     status.textContent = 'Code sent. Check your inbox and spam folder. It expires in 10 minutes.';

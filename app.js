@@ -1,4 +1,4 @@
-import { setupQuiz } from "./quiz/quiz.js?v=20261201.1";
+import { setupQuiz } from "./quiz/quiz.js?v=20261201.3";
 import { setupBookshelf } from "./bookshelf/bookshelf.js?v=20261119.2";
 
 document.getElementById("copyright-year").textContent = new Date().getFullYear();
