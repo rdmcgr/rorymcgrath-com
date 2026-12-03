@@ -8,20 +8,22 @@
     <link rel="icon" type="image/png" sizes="192x192" href="./images/favicon-192.png?v=20261120.2" />
     <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=20261120.2" />
     <link rel="stylesheet" href="./styles.css?v=20261201.12" />
+    <link rel="stylesheet" href="./navigation.css?v=20261203.1" />
   </head>
   <body>
     <main class="site">
       <nav class="navigation-window" aria-label="Site navigation">
         <div class="title-bar navigation-title-bar">
-          <span>EXPLORER.EXE</span>
+          <span class="explorer-caption"><span class="explorer-mini-icon" aria-hidden="true">▣</span> EXPLORER.EXE</span>
           <span aria-hidden="true">_ □ ×</span>
         </div>
         <div class="section-switcher" aria-label="Explore the site" role="tablist">
-        <button class="section-tab is-active" id="travel-tab" type="button" role="tab" aria-selected="true" aria-controls="travel-panel"><span class="section-tab-lead">Places I’ve</span> Been</button>
-        <button class="section-tab" id="projects-tab" type="button" role="tab" aria-selected="false" aria-controls="projects-panel" tabindex="-1"><span class="section-tab-lead">Things I’ve</span> Built</button>
-        <button class="section-tab" id="books-tab" type="button" role="tab" aria-selected="false" aria-controls="books-panel" tabindex="-1"><span class="section-tab-lead">Books I’ve</span> Read</button>
-        <button class="section-tab" id="quiz-tab" type="button" role="tab" aria-selected="false" aria-controls="quiz-panel" tabindex="-1"><span class="section-tab-lead">Questions I’ve</span> Cooked Up</button>
+        <button class="section-tab is-active" id="travel-tab" type="button" aria-label="Places I’ve Been" role="tab" aria-selected="true" aria-controls="travel-panel"><svg class="desktop-icon" viewBox="0 0 32 32" aria-hidden="true" shape-rendering="crispEdges"><path fill="#000" d="M10 1h12v2h5v4h3v5h2v10h-2v5h-4v3h-6v2H10v-2H5v-4H2v-6H0v-8h2V7h4V3h4z"/><path fill="#004080" d="M10 3h12v2h5v4h3v13h-2v4h-4v3H10v-2H6v-4H3V11h2V7h5z"/><path fill="#00a8ff" d="M10 3h10v2h6v4h3v4H3v-3h2V7h5zM3 16h26v5H3zM8 24h17v3H10z"/><path fill="#00a000" d="M8 4h7v4h-4v4H7v5H3v-6h2V7h3zM17 5h6v3h4v4h-5v4h-5v-5h-3V7h3zM8 19h6v3h4v5h-5v2h-3v-4H7zM24 20h5v4h-3v3h-4v-4h2z"/><path fill="none" stroke="#80ffff" d="M16 3v26M4 14h25M5 21h23"/><path fill="#fff" d="M8 5h3v2H8zM5 8h2v3H5z"/></svg><span class="desktop-filename">TOUCHGRASS.EXE</span></button>
+        <button class="section-tab" id="projects-tab" type="button" aria-label="Things I’ve Built" role="tab" aria-selected="false" aria-controls="projects-panel" tabindex="-1"><svg class="desktop-icon" viewBox="0 0 32 32" aria-hidden="true" shape-rendering="crispEdges"><path fill="#000" d="M1 8h12l3 3h15v19H1z"/><path fill="#808000" d="M2 9h10l4 3h14v17H2z"/><path fill="#ffff80" d="M2 10h10l4 3h13v3H2z"/><path fill="#000" d="M6 15h26l-5 16H1z"/><path fill="#ffff00" d="M7 16h24l-5 14H2z"/><path fill="#fff" d="M7 16h23v1H7zM3 27h1l3-10H6z"/><path fill="#808000" d="M25 29h1l4-11h-1z"/><path fill="#000" d="M19 1h6v3h-3v3h4V4h3v7l-4 3h-3l-7 10-4-3 8-10-2-4z"/><path fill="#c0c0c0" d="M20 2h3v2h-2v4h6V6h1v4l-4 3h-3l-7 9-2-1 8-10-2-4z"/><path fill="#fff" d="M20 3h1v3h-1zM14 19h1v2h-1z"/></svg><span class="desktop-filename">SIDEQUESTS.EXE</span></button>
+        <button class="section-tab" id="books-tab" type="button" aria-label="Books I’ve Read" role="tab" aria-selected="false" aria-controls="books-panel" tabindex="-1"><svg class="desktop-icon" viewBox="0 0 32 32" aria-hidden="true" shape-rendering="crispEdges"><path fill="#000" d="M1 23l9-4 21 4v6l-9 3-21-5zM2 14l8-4 21 4v6l-9 4-20-5zM1 5l9-4 21 4v6l-9 4-21-5z"/><path fill="#000080" d="M2 24l20 4 8-4v4l-8 3-20-5z"/><path fill="#c0c0c0" d="M4 23l18 4 6-3-18-4z"/><path fill="#fff" d="M4 24l17 3v2L4 26z"/><path fill="#008000" d="M3 15l19 4 8-4v4l-8 4-19-5z"/><path fill="#fff" d="M5 15l16 4v2L5 17z"/><path fill="#80ff80" d="M4 14l18 4 7-3-19-4z"/><path fill="#800000" d="M2 6l20 4 8-4v4l-8 4-20-5z"/><path fill="#fff" d="M4 6l17 4v2L4 8z"/><path fill="#ff8080" d="M3 5l19 4 7-3-19-4z"/><path fill="#ffff80" d="M11 4l10 2-3 1-10-2z"/></svg><span class="desktop-filename">BOOKSHELF.EXE</span></button>
+        <button class="section-tab" id="quiz-tab" type="button" aria-label="Questions I’ve Cooked Up" role="tab" aria-selected="false" aria-controls="quiz-panel" tabindex="-1"><svg class="desktop-icon" viewBox="0 0 32 32" aria-hidden="true" shape-rendering="crispEdges"><path fill="#000" d="M3 0h20l7 7v25H3z"/><path fill="#fff" d="M4 1h18v7h7v23H4z"/><path fill="#c0c0c0" d="M23 2l5 5h-5zM5 29h23v2H5z"/><path fill="#808080" d="M7 5h11v1H7zM7 8h9v1H7zM7 26h18v1H7z"/><path fill="#000080" d="M12 11h9v2h3v6h-3v3h-5v-4h4v-4h-7v3H9v-4h3zM16 24h5v4h-5z"/><path fill="#8080ff" d="M12 11h9v1h-9zM9 13h1v4H9zM16 24h5v1h-5z"/></svg><span class="desktop-filename">ABOUTME.EXE</span></button>
         </div>
+        <div class="explorer-status"><span>4 objects</span><span>Single-click to explore</span></div>
       </nav>
 
       <section class="window section-panel" id="travel-panel" role="tabpanel" aria-labelledby="travel-tab">
