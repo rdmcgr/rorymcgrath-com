@@ -1,5 +1,7 @@
 <?php
 require __DIR__ . '/common.php';
+require __DIR__ . '/notifications.php';
+flushQuizNotifications();
 $method = $_SERVER['REQUEST_METHOD'];
 if ($method === 'GET') {
     $_SESSION['csrf'] = $_SESSION['csrf'] ?? bin2hex(random_bytes(32));
@@ -31,6 +33,7 @@ if ($action === 'send') {
     if ($recent || count($byEmail) >= 5 || count($byIp) >= 20 || count($state['mail']) >= 100) reply(429, ['message' => 'Too many code requests. Please try again later.']);
     $code = (string) random_int(100000, 999999);
     $user = $state['users'][$key] ?? [];
+    $user['email'] = $email;
     $user['code_hash'] = password_hash($code, PASSWORD_DEFAULT);
     $user['expires'] = $now + 600;
     $user['guesses'] = 0;
@@ -62,6 +65,9 @@ if ($action === 'verify') {
     $_SESSION['email_key'] = $key;
     $_SESSION['verified_until'] = $now + 86400;
     unset($_SESSION['pending_key']);
+    queueQuizNotification('verified', $key);
+    saveState();
+    flushQuizNotifications();
     reply(200, ['ok' => true]);
 }
 if ($action === 'retake') {
@@ -77,24 +83,30 @@ if ($action === 'submit') {
     if (isset($user['passed']) && !canRetryQuiz()) reply(409, ['message' => 'This email has already submitted its attempt.']);
     $answers = $input['answers'] ?? null;
     if (!is_array($answers)) reply(422, ['message' => 'Please answer every question.']);
-    $passed = true;
+    $correct = 0;
+    $total = 0;
     foreach (require __DIR__ . '/questions.php' as $question) {
         $answer = $answers[$question['id']] ?? null;
         if ($question['type'] === 'choice') {
             if (!is_string($answer) || !isset($question['options'][$answer])) reply(422, ['message' => 'Please answer every question.']);
-            $passed = $passed && $answer === $question['answer'];
+            $total++;
+            if ($answer === $question['answer']) $correct++;
         } else {
             if (!is_array($answer)) reply(422, ['message' => 'Please complete every match.']);
             foreach ($question['items'] as $id => $_) {
                 if (!is_string($answer[$id] ?? null) || !isset($question['options'][$answer[$id]])) reply(422, ['message' => 'Please complete every match.']);
-                $passed = $passed && $answer[$id] === $question['answer'][$id];
+                $total++;
+                if ($answer[$id] === $question['answer'][$id]) $correct++;
             }
         }
     }
     $key = $_SESSION['email_key'];
-    $state['users'][$key]['passed'] = $passed;
+    $state['users'][$key]['passed'] = $total > 0 && $correct === $total;
+    $state['users'][$key]['score'] = ['correct' => $correct, 'total' => $total, 'percentage' => $total > 0 ? round(100 * $correct / $total, 1) : 0];
     $state['users'][$key]['submitted_at'] = gmdate('c');
+    queueQuizNotification('submitted', $key);
     saveState();
+    flushQuizNotifications();
     reply(200, ['ok' => true]);
 }
 reply(400, ['message' => 'Unknown action.']);

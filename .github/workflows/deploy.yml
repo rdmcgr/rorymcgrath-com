@@ -97,6 +97,15 @@ jobs:
             php -l "$config_tmp" > /dev/null
             mv "$config_tmp" "$HOME/quiz-private/config.php"
           fi
+          if [ ! -f "$HOME/quiz-private/notifications-config.php" ]; then
+            config_tmp=$(mktemp "$HOME/quiz-private/notifications.XXXXXX")
+            cat > "$config_tmp" <<'PHP'
+          <?php
+          return ['recipient' => 'rorymcgrath@gmail.com'];
+          PHP
+            php -l "$config_tmp" > /dev/null
+            mv "$config_tmp" "$HOME/quiz-private/notifications-config.php"
+          fi
           REMOTE
 
       - name: Sync root site to Bluehost

@@ -57,7 +57,7 @@ def main():
     with tempfile.TemporaryDirectory(prefix='rory-quiz-') as temp:
         private = Path(temp)
         config = private / 'config.php'
-        config.write_text("<?php return ['mode' => 'preview'];\n")
+        config.write_text("<?php return ['mode' => 'preview', 'notification_recipient' => 'owner@example.test'];\n")
         with socket.socket() as sock:
             sock.bind(('127.0.0.1', 0))
             port = sock.getsockname()[1]
@@ -113,6 +113,14 @@ def main():
             returning.verify('RORY-PASS@example.test', private)
             assert returning.state()['stage'] == 'passed'
             assert returning.call('/quiz/biography.php')[0] == 200
+            notices = [json.loads(line) for line in (private / 'notifications.jsonl').read_text().splitlines()]
+            assert len(notices) == 4, notices  # Two participants, once on verification and submission.
+            assert all(n['to'] == 'owner@example.test' for n in notices)
+            assert sum('New verified participant' in n['subject'] for n in notices) == 2
+            assert any('rory-pass@example.test' in n['body'] and '5 of 5 correct (100%)' in n['body'] and 'Biography unlocked' in n['body'] for n in notices)
+            assert any('rory-fail@example.test' in n['body'] and '4 of 5 correct (80%)' in n['body'] and 'Biography remains locked' in n['body'] for n in notices)
+            assert all(' PST' not in n['body'] and (' EST' in n['body'] or ' EDT' in n['body']) for n in notices)
+            assert 'score' not in failed.state() and 'score' not in returning.state()
             # Five invalid guesses exhaust the code, including in a fresh session.
             locked = Browser(base)
             locked.state()
@@ -157,6 +165,33 @@ def main():
             assert owner.call('/quiz/biography.php')[0] == 200
             assert failed.post('retake')[0] == 403
             assert failed.post('submit', answers=correct)[0] == 409
+            assert len((private / 'notifications.jsonl').read_text().splitlines()) == 4  # Owner testing and invalid codes produce none.
+            # Scoring counts all later answers even when the first answer is incorrect.
+            scored = Browser(base)
+            scored.verify('score-check@example.test', private)
+            assert scored.post('submit', answers={**correct, 'activity': 'bake'})[0] == 200
+            notices = [json.loads(line) for line in (private / 'notifications.jsonl').read_text().splitlines()]
+            assert len(notices) == 6
+            assert '4 of 5 correct (80%)' in notices[-1]['body']
+            assert scored.post('submit', answers=correct)[0] == 409
+            assert len((private / 'notifications.jsonl').read_text().splitlines()) == 6
+            # A transport failure keeps the result valid and retains the pending notification.
+            (private / 'notifications.jsonl').unlink()
+            (private / 'notifications.jsonl').mkdir()
+            pending = Browser(base)
+            pending.verify('pending@example.test', private)
+            assert pending.post('submit', answers=correct)[0] == 200
+            assert pending.state()['stage'] == 'passed'
+            saved = json.loads((private / 'state.json').read_text())
+            assert len(saved['notifications']) == 2
+            (private / 'notifications.jsonl').rmdir()
+            for event in saved['notifications']:
+                event['next_attempt'] = 0
+            (private / 'state.json').write_text(json.dumps(saved))
+            pending.state()
+            assert len((private / 'notifications.jsonl').read_text().splitlines()) == 2
+            assert json.loads((private / 'state.json').read_text())['notifications'] == []
+            print('Notification checks passed: verified-only, deduplication, 100%/80% scores, owner exclusion, and delivery retry.')
             print('Quiz checks passed: verification, expiry, retry limits, server grading, single attempts, returning access, and biography protection.')
         finally:
             process.terminate()

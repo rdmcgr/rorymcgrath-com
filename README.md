@@ -112,7 +112,7 @@ replace the placeholder sections in `quiz/biography.php` when ready. Existing
 attempts remain consumed when questions change. During dummy-content testing,
 use test email addresses; before launch, back up and clear private `state.json`
 if you want all testers to have a fresh attempt at the real questions. Records
-contain email hashes, not raw email addresses. The quiz is one attempt per email,
+use email hashes as keys and retain email addresses privately for owner notifications. The quiz is one attempt per email,
 not one attempt per person.
 
 Deployment creates `~/quiz-private/config.php` outside `public_html` if it does
@@ -153,3 +153,31 @@ captions: TOUCHGRASS.EXE, SIDEQUESTS.EXE, BOOKSHELF.EXE, and ABOUTME.EXE.
 `navigation.css` supplies the Windows 95 colors, bevels, selection states, and
 responsive two-by-two layout. The existing tab IDs, descriptive accessible
 labels, keyboard controls, and section links are preserved.
+
+## Quiz participant and score notifications
+
+`quiz/notifications.php` sends owner-only emails after successful verification
+(once per participant) and after a valid quiz submission. Each multiple-choice
+answer and each matching pair is one point. The notification contains the verified
+email, correct/total points, percentage, unlock result, and Eastern timestamp.
+Scores stay in private storage and notification emails; API responses expose no
+score or answer feedback. The owner address `rorymcgrath@gmail.com` is excluded
+from both notifications while keeping its unlimited-attempt exception.
+
+Deployment creates `~/quiz-private/notifications-config.php` if missing:
+
+```php
+<?php return ['recipient' => 'rorymcgrath@gmail.com'];
+```
+
+The existing private quiz sender is used, with an explicit display name matching
+the sender email. Existing config files are preserved. Preview tests can instead
+set `notification_recipient` in their private preview config; messages are then
+captured in `notifications.jsonl`, never sent. Native email mode uses PHP mail.
+Transport failures leave private queued notifications for retry on subsequent quiz
+API requests, with a 60-second backoff; they do not invalidate a verified session
+or quiz result. Mail acceptance does not guarantee inbox delivery.
+
+Notifications apply going forward. Older records retained only an email hash, so
+a previously verified session needs to verify again before its address is available
+for notifications. Historical scores cannot be reconstructed from pass/fail flags.
