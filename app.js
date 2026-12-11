@@ -8,6 +8,7 @@ const contactDialog = document.getElementById("contact-dialog");
 const contactOpen = document.getElementById("contact-open");
 const contactForm = document.getElementById("contact-form");
 const contactStatus = document.getElementById("contact-status");
+const contactCopy = document.getElementById("contact-copy");
 const contactHumanCheck = document.getElementById("contact-human-check");
 const contactSubmit = contactForm.querySelector("button[type=submit]");
 let contactReady = false;
@@ -62,6 +63,8 @@ const musicTab = document.getElementById("music-tab");
 const music = setupMusic(document.getElementById("music-panel"));
 const quizTab = document.getElementById("quiz-tab");
 const quiz = setupQuiz(document.getElementById("quiz-panel"));
+const generalContactCopy = "Have an idea or a fun side quest? Send it my way. Or just send a friendly note to say hello.";
+const musicContactCopy = "Have I missed something we used to listen to? Send it my way. Or just send a friendly note to say hello.";
 const sectionLinks = new Map([
   ["#sidequests", document.getElementById("projects-tab")],
   ["#books", booksTab],
@@ -71,6 +74,8 @@ const sectionLinks = new Map([
 
 function showSection(selectedTab, updateLocation = false) {
   const selectedPanelId = selectedTab.getAttribute("aria-controls");
+
+  contactCopy.textContent = selectedTab === musicTab ? musicContactCopy : generalContactCopy;
 
   sectionTabs.forEach((tab) => {
     const active = tab === selectedTab;
