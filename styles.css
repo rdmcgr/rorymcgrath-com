@@ -446,6 +446,32 @@ h1 {
   background: var(--pink);
 }
 
+.project-card--casa {
+  color: #1b4034;
+  background:
+    radial-gradient(circle at 88% 8%, rgba(70, 130, 102, 0.2), transparent 32%),
+    #f5f1e5;
+  box-shadow: 7px 7px 0 #315d4c;
+}
+
+.project-card--casa .project-type { color: #315d4c; }
+
+.casa-screenshot {
+  width: min(100%, 390px);
+  margin: 0 auto;
+  overflow: hidden;
+  border: 2px solid #315d4c;
+  border-radius: 6px;
+  background: #f5f1e5;
+  box-shadow: 8px 8px 0 rgba(49, 93, 76, 0.34);
+}
+
+.casa-screenshot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .project-card--superleague {
   background:
     radial-gradient(circle at 75% 12%, rgba(74, 215, 218, 0.24), transparent 30%),
@@ -491,6 +517,7 @@ h1 {
 
 @media (max-width: 480px) {
   .superleague-screenshot { width: min(100%, 340px); margin-bottom: 22px; box-shadow: 5px 5px 0 rgba(119, 233, 219, 0.28); }
+  .casa-screenshot { width: min(100%, 340px); box-shadow: 5px 5px 0 rgba(49, 93, 76, 0.34); }
   .league-screenshot { width: min(100%, 340px); box-shadow: 5px 5px 0 rgba(234, 31, 48, 0.5); }
 }
 
