@@ -64,6 +64,8 @@ const music = setupMusic(document.getElementById("music-panel"));
 const quizTab = document.getElementById("quiz-tab");
 const quiz = setupQuiz(document.getElementById("quiz-panel"));
 const generalContactCopy = "Have an idea or a fun side quest? Send it my way. Or just send a friendly note to say hello.";
+const travelContactCopy = "Have an idea for a trip? Send it my way. Or just send a friendly note to say hello.";
+const booksContactCopy = "Have book recommendation? Send it my way. Or just send a friendly note to say hello.";
 const musicContactCopy = "Have I missed something we used to listen to? Send it my way. Or just send a friendly note to say hello.";
 const sectionLinks = new Map([
   ["#sidequests", document.getElementById("projects-tab")],
@@ -75,7 +77,13 @@ const sectionLinks = new Map([
 function showSection(selectedTab, updateLocation = false) {
   const selectedPanelId = selectedTab.getAttribute("aria-controls");
 
-  contactCopy.textContent = selectedTab === musicTab ? musicContactCopy : generalContactCopy;
+  contactCopy.textContent = selectedTab === travelTab
+    ? travelContactCopy
+    : selectedTab === booksTab
+      ? booksContactCopy
+      : selectedTab === musicTab
+        ? musicContactCopy
+        : generalContactCopy;
 
   sectionTabs.forEach((tab) => {
     const active = tab === selectedTab;
