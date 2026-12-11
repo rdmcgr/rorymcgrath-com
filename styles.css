@@ -867,3 +867,35 @@ button.books-control:not(:disabled):hover { background-color: var(--yellow); }
 @media (prefers-reduced-motion: reduce) { .quiz-loading-track::before { animation: none; } }
 
 #quiz-panel .quiz-placeholder { text-align: center; }
+
+/* Music shares the bookshelf controls, with square record sleeves. */
+.music-intro { max-width: 48ch; margin: 0 auto 28px; text-align: center; line-height: 1.6; }
+.music-toolbar { align-items: end; }
+.music-toolbar label { display: flex; flex: 1 1 130px; flex-direction: column; gap: 6px; font-size: .75rem; font-weight: bold; }
+.music-toolbar label:first-child { flex-basis: 210px; }
+.music-toolbar .books-control { width: 100%; }
+#music-count { font-size: .8125rem; font-weight: bold; }
+.music-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 18px; list-style: none; margin: 24px 0; padding: 0; }
+.music-list li { min-width: 0; }
+.album-cover { position: relative; display: grid; place-items: center; aspect-ratio: 1; overflow: hidden; padding: 14px; border: 2px solid var(--ink); background: var(--teal); box-shadow: 4px 4px 0 var(--ink); }
+.album-cover span { font-weight: bold; text-align: center; overflow-wrap: anywhere; }
+.album-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.music-list h3 { margin: 12px 0 5px; font-size: .9rem; line-height: 1.3; overflow-wrap: anywhere; }
+.music-list p { margin: 4px 0; font-size: .8125rem; line-height: 1.4; overflow-wrap: anywhere; }
+.music-list .album-meta { font-size: .75rem; opacity: .8; }
+.music-empty { border: 2px dashed var(--ink); padding: 32px 20px; text-align: center; line-height: 1.6; }
+@media (max-width: 680px) { .music-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .music-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.music-collections { display: flex; gap: 5px; min-width: 0; }
+.music-collections .books-control { min-height: 30px; padding: 4px 6px; font-size: .6875rem; }
+.music-display { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; }
+.music-display #music-count { margin: 0; }
+.music-display #music-reset { grid-column: 1 / -1; justify-self: end; }
+@media (max-width: 480px) {
+  .music-display { gap: 6px; }
+  .music-display #music-count { max-width: 9ch; font-size: .6875rem; }
+  .music-collections { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+  .music-collections .books-control { padding: 4px 3px; font-size: .625rem; line-height: 1.2; }
+}
+.music-collections [aria-pressed="true"] { background: var(--yellow); box-shadow: 3px 3px 0 var(--ink); }

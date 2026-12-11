@@ -1,3 +1,4 @@
+import { setupMusic } from "./music/music.js?v=20261210.2";
 import { setupQuiz } from "./quiz/quiz.js?v=20261201.9";
 import { setupBookshelf } from "./bookshelf/bookshelf.js?v=20261119.2";
 
@@ -57,11 +58,14 @@ const sectionPanels = [...document.querySelectorAll(".section-panel")];
 const travelTab = document.getElementById("travel-tab");
 const booksTab = document.getElementById("books-tab");
 const bookshelf = setupBookshelf(document.getElementById("books-panel"));
+const musicTab = document.getElementById("music-tab");
+const music = setupMusic(document.getElementById("music-panel"));
 const quizTab = document.getElementById("quiz-tab");
 const quiz = setupQuiz(document.getElementById("quiz-panel"));
 const sectionLinks = new Map([
   ["#sidequests", document.getElementById("projects-tab")],
   ["#books", booksTab],
+  ["#music", musicTab],
   ["#quiz", quizTab],
 ]);
 
@@ -88,6 +92,7 @@ function showSection(selectedTab, updateLocation = false) {
     }
   }
 
+  if (selectedTab === musicTab) music.load();
   if (selectedTab === booksTab) bookshelf.load();
   if (selectedTab === quizTab) quiz.load();
 }

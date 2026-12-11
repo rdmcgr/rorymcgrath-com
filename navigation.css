@@ -19,3 +19,6 @@
 .explorer-status span:last-child { flex: 2; }
 @media(max-width:680px) { .section-switcher { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px 8px; padding: 18px 8px 12px; } }
 @media(max-width:480px) { .navigation-window { margin-bottom: 11px; } .section-tab { padding-inline: 0; } .desktop-icon { width: 48px; height: 48px; } }
+@media(min-width:681px) { .section-switcher { grid-template-columns: repeat(4,minmax(0,1fr)); } }
+
+.section-tab[hidden] { display: none; }

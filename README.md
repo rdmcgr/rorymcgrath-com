@@ -149,7 +149,7 @@ request limits still apply to this address.
 ## Desktop navigation
 
 The Explorer navigation uses original pixel-style inline SVG icons and filename
-captions: TOUCHGRASS.EXE, SIDEQUESTS.EXE, BOOKSHELF.EXE, and ABOUTME.EXE.
+captions: TOUCHGRASS.EXE, SIDEQUESTS.EXE, BOOKSHELF.EXE, and MUSIC.EXE. ABOUTME.EXE is hidden while the quiz is being built.
 `navigation.css` supplies the Windows 95 colors, bevels, selection states, and
 responsive two-by-two layout. The existing tab IDs, descriptive accessible
 labels, keyboard controls, and section links are preserved.
@@ -181,3 +181,39 @@ or quiz result. Mail acceptance does not guarantee inbox delivery.
 Notifications apply going forward. Older records retained only an email hash, so
 a previously verified session needs to verify again before its address is available
 for notifications. Historical scores cannot be reconstructed from pass/fail flags.
+
+## Favorite albums
+
+The Music desktop shortcut opens `/#music`. Edit `music/catalog.json` to add
+favorites. The collection currently contains 100 selections, with original release
+years, genre tags, cover artwork, and source URLs. Genre tags are editorial
+browsing categories; some artwork sources are remastered editions.
+Each entry in `albums` has this shape:
+
+```json
+{
+  "title": "Album title",
+  "artist": "Artist name",
+  "year": 2000,
+  "genres": ["Rock", "Alternative"],
+  "cover": "https://example.com/album-cover.jpg"
+}
+```
+
+Use the original release year and a square cover image. Cover is optional;
+a text sleeve remains visible if the image is missing or fails to load. Local
+cover paths start with `./` and are relative to the homepage (for example,
+`./music/covers/album.jpg`). Release-year options come from the catalog. The genre dropdown uses four broad
+groups defined in `music/music.js`: Hip Hop, Rock/Pop, Metal/Heavy Metal, and
+Punk/Hardcore Punk. An album can match multiple groups. The detailed `genres`
+labels still appear under its cover; when adding a new genre label, include it
+in the appropriate group mapping.
+Search, genre, and year combine; sorting supports artist, album, and release year.
+The default order is release year, oldest first; clearing filters restores it.
+`images/napster.svg` is a local Napster-inspired cat/headphones illustration.
+
+The collection shortcuts use an optional `favoriteCollection` field on albums:
+`"mainstream"` or `"underground"`. Each top-ten button becomes available when
+exactly ten records are assigned to it. Both groups contain the owner's ten selected records.
+Clicking a shortcut clears search, genre, and year so all ten picks appear;
+Clear filters returns to All albums and oldest-first sorting.
