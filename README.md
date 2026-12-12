@@ -149,7 +149,7 @@ request limits still apply to this address.
 ## Desktop navigation
 
 The Explorer navigation uses original pixel-style inline SVG icons and filename
-captions: TOUCHGRASS.EXE, SIDEQUESTS.EXE, BOOKSHELF.EXE, and MUSIC.EXE. ABOUTME.EXE is hidden while the quiz is being built.
+captions: TOUCHGRASS.EXE, SIDEQUESTS.EXE, BOOKSHELF.EXE, and MP3PLAYER.EXE. ABOUTME.EXE is hidden while the quiz is being built.
 `navigation.css` supplies the Windows 95 colors, bevels, selection states, and
 responsive two-by-two layout. The existing tab IDs, descriptive accessible
 labels, keyboard controls, and section links are preserved.
