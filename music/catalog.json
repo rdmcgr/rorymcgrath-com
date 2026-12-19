@@ -817,17 +817,6 @@
       "source": "https://music.apple.com/us/album/no-control/1485042097"
     },
     {
-      "title": "Less Talk, More Rock",
-      "artist": "Propagandhi",
-      "year": 1996,
-      "genres": [
-        "Punk Rock",
-        "Hardcore Punk"
-      ],
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/b4/88/89/b488892e-619a-0a62-7d87-5a4469252753/mzi.gfffmbum.jpg/600x600bb.jpg",
-      "source": "https://music.apple.com/us/album/less-talk-more-rock/291777235"
-    },
-    {
       "title": "Underground Network",
       "artist": "Anti-Flag",
       "year": 2001,
@@ -922,16 +911,6 @@
       "source": "https://music.apple.com/us/album/get-an-oxygen-tank/724648561"
     },
     {
-      "title": "The Difference Between",
-      "artist": "In My Eyes",
-      "year": 1998,
-      "genres": [
-        "Hardcore Punk"
-      ],
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music/9e/3e/57/mzi.dkxfpwpz.tif/600x600bb.jpg",
-      "source": "https://music.apple.com/us/album/the-difference-between/95269621"
-    },
-    {
       "title": "Abyss",
       "artist": "Shipwreck A.D.",
       "year": 2007,
@@ -981,16 +960,6 @@
       ],
       "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e0264fce27b44f10ac96541cdcd",
       "source": "https://open.spotify.com/album/13DHqlzDQfKsvJc69fkElW"
-    },
-    {
-      "title": "Outlaw Anthems",
-      "artist": "Blood for Blood",
-      "year": 2002,
-      "genres": [
-        "Hardcore Punk"
-      ],
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/80/54/be/8054be92-ccec-6e55-a54e-9dec7280cdec/20CRGIM21056.rgb.jpg/600x600bb.jpg",
-      "source": "https://music.apple.com/us/album/outlaw-anthems/1558597375"
     },
     {
       "title": "Norman Fucking Rockwell!",
@@ -1091,6 +1060,39 @@
       "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/8c/f9/e3/8cf9e38a-8b01-e73b-af1b-82aab796d59f/859702555123.jpg/600x600bb.jpg",
       "source": "https://music.apple.com/us/album/one-year-later/1453489868",
       "releaseSource": "https://deathwishinc.bandcamp.com/track/one-year-later"
+    },
+    {
+      "title": "Man on the Moon: The End of Day",
+      "artist": "Kid Cudi",
+      "year": 2009,
+      "genres": [
+        "Hip-Hop",
+        "Alternative Hip-Hop"
+      ],
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/4f/8c/97/4f8c9778-cefe-51a7-b17b-7093154aad7c/09UMGIM33417.rgb.jpg/600x600bb.jpg",
+      "source": "https://music.apple.com/us/album/man-on-the-moon-the-end-of-day/1440744775"
+    },
+    {
+      "title": "I Brought You My Bullets, You Brought Me Your Love",
+      "artist": "My Chemical Romance",
+      "year": 2002,
+      "genres": [
+        "Emo",
+        "Post-Hardcore"
+      ],
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/b7/3b/7f/b73b7f6a-a12e-3f70-ad2e-4620cad5bb9a/093624915256.jpg/600x600bb.jpg",
+      "source": "https://music.apple.com/us/album/i-brought-you-my-bullets-you-brought-me-your-love/1157609234"
+    },
+    {
+      "title": "Word of Mouf",
+      "artist": "Ludacris",
+      "year": 2001,
+      "genres": [
+        "Hip-Hop",
+        "Southern Hip-Hop"
+      ],
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/26/12/48/261248ca-fc7d-9aad-5bf2-fabfa7d9ceec/00602577634031.rgb.jpg/600x600bb.jpg",
+      "source": "https://music.apple.com/us/album/word-of-mouf/1456413816"
     }
   ]
 }
