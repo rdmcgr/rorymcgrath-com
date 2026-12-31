@@ -22,7 +22,8 @@ That target is intentionally different from The League project, which deploys to
 ## Updating Books on My Shelves
 
 Run the import with Python 3.8 or later and the complete CSV, including the
-existing books and any additions.
+existing books and any additions. After adding books, sort all CSV rows by title,
+then category, then subcategory. The importer uses the same order for the site.
 
 ```sh
 python3 .github/scripts/import-bookshelf.py /path/to/bookshelf.csv
