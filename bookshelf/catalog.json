@@ -2617,6 +2617,80 @@
         "image": "https://covers.openlibrary.org/b/id/9002334-M.jpg?default=false",
         "source": "https://openlibrary.org/works/OL17078706W"
       }
+    },
+    {
+      "title": "1873",
+      "author": "Liaquat Ahamed",
+      "category": "History & Politics",
+      "cover": {
+        "image": "https://images.penguinrandomhouse.com/cover/9781594204173",
+        "source": "https://www.penguinrandomhouse.com/books/306461/1873-by-liaquat-ahamed/"
+      }
+    },
+    {
+      "title": "Football",
+      "author": "Chuck Klosterman",
+      "category": "Sports",
+      "cover": {
+        "image": "https://images.penguinrandomhouse.com/cover/9780593490648",
+        "source": "https://www.penguinrandomhouse.com/books/704152/football-by-chuck-klosterman/9780593490648/"
+      }
+    },
+    {
+      "title": "The Nurture Assumption",
+      "author": "Judith Rich Harris",
+      "category": "Science",
+      "subcategory": "Psychology",
+      "cover": {
+        "image": "https://d28hgpri8am2if.cloudfront.net/book_images/onix/cvr9781439101650/the-nurture-assumption-9781439101650_lg.jpg",
+        "source": "https://www.simonandschuster.com/books/The-Nurture-Assumption/Judith-Rich-Harris/9781439101650"
+      }
+    },
+    {
+      "title": "The Expectant Father",
+      "author": "Armin A. Brott and Jennifer Ash Rudick",
+      "category": "Personal Exploration & Skills",
+      "cover": {
+        "image": "https://www.abbeville.com/cdn/shop/products/9780789214041_1200x630.jpg?v=1644509876",
+        "source": "https://www.abbeville.com/collections/paperback/products/the-expectant-father-2"
+      }
+    },
+    {
+      "title": "The AGI Chronicles",
+      "author": "Kevin Roose",
+      "category": "Business",
+      "cover": {
+        "image": "https://mpd-biblio-covers.imgix.net/9780374618759.jpg",
+        "source": "https://academic.macmillan.com/academictrade/9780374618759/theagichronicles/"
+      }
+    },
+    {
+      "title": "Neuromancer",
+      "author": "William Gibson",
+      "category": "Fiction",
+      "cover": {
+        "image": "https://images.penguinrandomhouse.com/cover/9780441007462",
+        "source": "https://www.penguinrandomhouse.com/books/293994/neuromancer-by-william-gibson/paperback/"
+      }
+    },
+    {
+      "title": "Zen and the Art of Motorcycle Maintenance",
+      "author": "Robert M. Pirsig",
+      "category": "Personal Exploration & Skills",
+      "subcategory": "Philosophy",
+      "cover": {
+        "image": "https://cdn.penguin.co.uk/dam-assets/books/9780099786405/9780099786405-jacket-large.jpg",
+        "source": "https://www.penguin.co.uk/books/360611/zen-and-the-art-of-motorcycle-maintenance-by-pirsig-robert/9780099786405"
+      }
+    },
+    {
+      "title": "Moby-Dick",
+      "author": "Herman Melville",
+      "category": "Fiction",
+      "cover": {
+        "image": "https://cdn.penguin.co.uk/dam-assets/books/9780141198958/9780141198958-jacket-large.jpg",
+        "source": "https://www.penguin.co.uk/books/183672/moby-dick-by-herman-melville/9780141198958"
+      }
     }
   ]
 }
