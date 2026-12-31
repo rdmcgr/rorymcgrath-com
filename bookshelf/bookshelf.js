@@ -1,4 +1,4 @@
-const pageSize = 10;
+const pageSize = 12;
 const jacketColors = ["atlas", "signal", "rain", "mountain", "paper"];
 
 function normalize(text) {
