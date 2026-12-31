@@ -65,7 +65,11 @@ def read_books(path):
 
     if not books:
         raise ValueError("The CSV has no book entries.")
-    return books
+    return sorted(books, key=lambda book: (
+        book["title"].casefold(),
+        book["category"].casefold(),
+        book.get("subcategory", "").casefold(),
+    ))
 
 
 def https_url(value):
