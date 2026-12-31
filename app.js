@@ -1,6 +1,6 @@
 import { setupMusic } from "./music/music.js?v=20261210.2";
 import { setupQuiz } from "./quiz/quiz.js?v=20261201.9";
-import { setupBookshelf } from "./bookshelf/bookshelf.js?v=20261119.2";
+import { setupBookshelf } from "./bookshelf/bookshelf.js?v=20261119.3";
 
 document.getElementById("copyright-year").textContent = new Date().getFullYear();
 
